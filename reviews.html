@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex">
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-white border-r border-gray-200 min-h-screen">
+        <div class="p-6 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-indigo-600">Админ-панель</h2>
+        </div>
+        <nav class="flex-1 p-4 space-y-1">
+            <a href="/admin" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+                Дашборд
+            </a>
+            <a href="/admin/institutions" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Заведения
+            </a>
+            <a href="/admin/news" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                Новости
+            </a>
+            <a href="/admin/reviews" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-700">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                Отзывы
+            </a>
+            <a href="/admin/users" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                Пользователи
+            </a>
+            <div class="pt-4 mt-4 border-t border-gray-200">
+                <a href="/" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-500 hover:bg-gray-100 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    На сайт
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1">
+        <div class="lg:hidden flex items-center justify-between p-4 bg-white border-b border-gray-200">
+            <h2 class="text-lg font-bold text-indigo-600">Админ-панель</h2>
+            <button onclick="toggleAdminSidebar()" class="p-2 rounded-md text-gray-500 hover:bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="p-6 lg:p-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-8">Модерация отзывов</h1>
+
+            <div class="space-y-4">
+                {% for review in reviews %}
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                        <div class="flex-1">
+                            <!-- Header -->
+                            <div class="flex flex-wrap items-center gap-3 mb-3">
+                                <span class="font-semibold text-gray-900">{{ review.username }}</span>
+                                <span class="text-gray-400">|</span>
+                                <span class="text-sm text-indigo-600 font-medium">{{ review.institution_name }}</span>
+                                <span class="text-gray-400">|</span>
+                                <span class="text-sm text-gray-500">
+                                    {{ review.created_at|format_date }}
+                                </span>
+                            </div>
+
+                            <!-- Rating Stars -->
+                            <div class="flex items-center mb-3">
+                                {% for i in range(1, 6) %}
+                                    {% if i <= review.rating %}
+                                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    {% else %}
+                                    <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    {% endif %}
+                                {% endfor %}
+                                <span class="ml-2 text-sm text-gray-500">{{ review.rating }}/5</span>
+                            </div>
+
+                            <!-- Text -->
+                            <p class="text-gray-700 text-sm leading-relaxed">{{ review.text }}</p>
+                        </div>
+
+                        <!-- Status & Actions -->
+                        <div class="flex flex-col items-end gap-3 min-w-[160px]">
+                            {% if review.is_approved %}
+                            <span class="inline-flex px-3 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">
+                                Одобрен
+                            </span>
+                            {% else %}
+                            <span class="inline-flex px-3 py-1 text-xs font-medium rounded-full bg-amber-100 text-amber-700">
+                                На модерации
+                            </span>
+                            {% endif %}
+
+                            <div class="flex items-center gap-2">
+                                {% if not review.is_approved %}
+                                <form action="/admin/reviews/approve/{{ review.id }}" method="POST">
+                                    <button type="submit" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-green-600 bg-green-50 rounded-lg hover:bg-green-100 transition">
+                                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        Одобрить
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                                <form action="/admin/reviews/delete/{{ review.id }}" method="POST" class="delete-form">
+                                    <button type="submit" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition">
+                                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                        Удалить
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if not reviews %}
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 text-center py-12">
+                <svg class="w-12 h-12 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                <p class="text-gray-500">Отзывов пока нет</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAdminSidebar() {
+    const sidebar = document.getElementById('admin-sidebar');
+    sidebar.classList.toggle('hidden');
+    sidebar.classList.toggle('fixed');
+    sidebar.classList.toggle('inset-0');
+    sidebar.classList.toggle('z-50');
+}
+</script>
+{% endblock %}

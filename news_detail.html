@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — BilimAdRus{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-white">
+
+    <!-- Breadcrumbs -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <nav class="flex items-center space-x-2 text-sm fade-in">
+            <a href="/" class="text-gray-400 hover:text-indigo-600 transition-colors">Главная</a>
+            <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+            <a href="/news" class="text-gray-400 hover:text-indigo-600 transition-colors">Новости</a>
+            <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+            <span class="text-gray-600 font-medium truncate max-w-xs">{{ article.title }}</span>
+        </nav>
+    </div>
+
+    <!-- Article Header -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 fade-in">
+        <!-- Category Badge -->
+        <div class="mb-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold
+                {% if article.category == 'grants' %}bg-emerald-100 text-emerald-700
+                {% elif article.category == 'ent' %}bg-blue-100 text-blue-700
+                {% elif article.category == 'open_days' %}bg-orange-100 text-orange-700
+                {% else %}bg-gray-100 text-gray-700{% endif %}">
+                {% if article.category == 'grants' %}Гранты
+                {% elif article.category == 'ent' %}ЕНТ
+                {% elif article.category == 'open_days' %}Дни открытых дверей
+                {% else %}Общие{% endif %}
+            </span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight mb-4">
+            {{ article.title }}
+        </h1>
+
+        <!-- Date -->
+        <div class="flex items-center text-sm text-gray-400">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <time>
+                {{ article.created_at|format_date }}
+            </time>
+        </div>
+    </div>
+
+    <!-- Featured Image -->
+    {% if article.image_url %}
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 fade-in">
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+            <img src="{{ article.image_url }}" alt="{{ article.title }}" class="w-full h-64 sm:h-80 md:h-96 object-cover">
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Content + Sidebar -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <!-- Main Content -->
+            <div class="lg:col-span-2">
+                <article class="prose prose-lg prose-gray max-w-none fade-in">
+                    <div class="text-gray-700 leading-relaxed text-base" style="white-space: pre-wrap;">{{ article.content|safe }}</div>
+                </article>
+
+                <!-- Back Link -->
+                <div class="mt-10 pt-6 border-t border-gray-100">
+                    <a href="/news" class="inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        Все новости
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24">
+                    <h3 class="text-lg font-bold text-gray-900 mb-5 flex items-center">
+                        <div class="w-1 h-6 bg-gradient-to-b from-indigo-500 to-violet-500 rounded-full mr-3"></div>
+                        Другие новости
+                    </h3>
+                    <div class="space-y-4">
+                        {% for recent in recent_news %}
+                        <a href="/news/{{ recent.id }}" class="block bg-gray-50 rounded-xl p-4 hover:bg-indigo-50 transition-all duration-200 group">
+                            <div class="flex gap-4">
+                                {% if recent.image_url %}
+                                <div class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden">
+                                    <img src="{{ recent.image_url }}" alt="{{ recent.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                                {% else %}
+                                <div class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden
+                                    {% if recent.category == 'grants' %}bg-gradient-to-br from-emerald-400 to-teal-500
+                                    {% elif recent.category == 'ent' %}bg-gradient-to-br from-blue-400 to-indigo-500
+                                    {% elif recent.category == 'open_days' %}bg-gradient-to-br from-orange-400 to-amber-500
+                                    {% else %}bg-gradient-to-br from-gray-400 to-slate-500{% endif %} flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                                    </svg>
+                                </div>
+                                {% endif %}
+                                <div class="flex-1 min-w-0">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold mb-1
+                                        {% if recent.category == 'grants' %}bg-emerald-100 text-emerald-700
+                                        {% elif recent.category == 'ent' %}bg-blue-100 text-blue-700
+                                        {% elif recent.category == 'open_days' %}bg-orange-100 text-orange-700
+                                        {% else %}bg-gray-100 text-gray-600{% endif %}">
+                                        {% if recent.category == 'grants' %}Гранты
+                                        {% elif recent.category == 'ent' %}ЕНТ
+                                        {% elif recent.category == 'open_days' %}Дни открытых дверей
+                                        {% else %}Общие{% endif %}
+                                    </span>
+                                    <h4 class="text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors duration-200 line-clamp-2 leading-snug">{{ recent.title }}</h4>
+                                    <time class="text-xs text-gray-400 mt-1 block">
+                                        {{ recent.created_at|format_date }}
+                                    </time>
+                                </div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+
+                    {% if recent_news|length == 0 %}
+                    <p class="text-sm text-gray-400 text-center py-6">Других новостей пока нет</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

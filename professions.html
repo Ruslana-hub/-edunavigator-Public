@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Поиск профессий — BilimAdRus{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Поиск профессий</h1>
+        <p class="mt-2 text-gray-500">Найдите профессию мечты и узнайте, где можно получить образование</p>
+    </div>
+
+    <!-- Filters Bar -->
+    <form method="GET" action="/professions" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+            <!-- Search -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">Поиск</label>
+                <div class="relative">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" name="q" value="{{ filters.q or '' }}" placeholder="Название профессии..."
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">Категория</label>
+                <select name="category" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white transition-all">
+                    <option value="">Все категории</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.category }}" {% if filters.category == cat.category %}selected{% endif %}>{{ cat.category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Max ENT -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">Макс. балл ЕНТ</label>
+                <input type="number" name="min_ent" value="{{ filters.min_ent or '' }}" placeholder="Балл ЕНТ"
+                       class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+            </div>
+
+            <!-- Max Budget -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">Макс. бюджет (&#8376;)</label>
+                <input type="number" name="max_budget" value="{{ filters.max_budget or '' }}" placeholder="Стоимость"
+                       class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+            </div>
+
+            <!-- Submit -->
+            <div>
+                <button type="submit" class="w-full bg-indigo-600 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    Найти
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Results -->
+    {% if professions %}
+        <div class="space-y-6">
+            {% for prof in professions %}
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300">
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                        <div class="flex-1">
+                            <!-- Category Badge -->
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold mb-3
+                                {% if prof.category == 'IT' %}bg-blue-100 text-blue-700
+                                {% elif prof.category == 'Медицина' %}bg-red-100 text-red-700
+                                {% elif prof.category == 'Дизайн' %}bg-pink-100 text-pink-700
+                                {% elif prof.category == 'Маркетинг' %}bg-orange-100 text-orange-700
+                                {% elif prof.category == 'Педагогика' %}bg-green-100 text-green-700
+                                {% elif prof.category == 'Инженерия' %}bg-yellow-100 text-yellow-700
+                                {% elif prof.category == 'Экономика' %}bg-purple-100 text-purple-700
+                                {% else %}bg-gray-100 text-gray-700{% endif %}">
+                                {{ prof.category }}
+                            </span>
+
+                            <!-- Title -->
+                            <h3 class="text-xl font-semibold text-gray-900">{{ prof.name }}</h3>
+
+                            <!-- Description -->
+                            {% if prof.description %}
+                                <p class="mt-2 text-gray-500 text-sm leading-relaxed">{{ prof.description }}</p>
+                            {% endif %}
+
+                            <!-- Institution count -->
+                            <div class="mt-3 flex items-center gap-2 text-sm text-gray-500">
+                                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                Доступно в <span class="font-medium text-gray-700">{{ prof.institution_count }}</span> учебных заведениях
+                            </div>
+                        </div>
+
+                        <!-- Expand Button -->
+                        <button onclick="toggleInstitutions('prof-{{ prof.id }}')" class="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-600 transition-all duration-200">
+                            <svg class="w-4 h-4 transition-transform duration-200" id="arrow-prof-{{ prof.id }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            Где учиться
+                        </button>
+                    </div>
+
+                    <!-- Expandable Institutions List -->
+                    <div id="prof-{{ prof.id }}" class="hidden mt-6 pt-6 border-t border-gray-100">
+                        {% if institutions_by_profession and institutions_by_profession.get(prof.id) %}
+                            <h4 class="text-sm font-semibold text-gray-700 mb-3">Учебные заведения с данной специальностью:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                {% for inst in institutions_by_profession[prof.id] %}
+                                <a href="/institution/{{ inst.id }}" class="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-indigo-200 hover:bg-indigo-50/50 transition-all duration-200 group">
+                                    <div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
+                                        {% if inst.photo_url %}
+                                            <img src="{{ inst.photo_url }}" alt="{{ inst.name }}" class="w-full h-full object-cover">
+                                        {% else %}
+                                            <div class="w-full h-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center">
+                                                <svg class="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/></svg>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-sm font-medium text-gray-900 group-hover:text-indigo-600 transition-colors truncate">{{ inst.name }}</div>
+                                        <div class="flex items-center gap-2 mt-0.5">
+                                            <span class="text-xs text-gray-400">{{ inst.city }}</span>
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium
+                                                {% if inst.type == 'university' %}bg-indigo-100 text-indigo-600{% else %}bg-emerald-100 text-emerald-600{% endif %}">
+                                                {% if inst.type == 'university' %}Университет{% else %}Колледж{% endif %}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <svg class="w-4 h-4 text-gray-300 group-hover:text-indigo-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-sm text-gray-400">Информация о доступных заведениях пока не добавлена.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-16 text-center">
+            <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">Ничего не найдено</h3>
+            <p class="text-gray-500 mb-6">Попробуйте изменить параметры поиска</p>
+            <a href="/professions" class="inline-flex items-center gap-2 text-indigo-600 font-medium hover:text-indigo-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Сбросить фильтры
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function toggleInstitutions(id) {
+        const el = document.getElementById(id);
+        const arrow = document.getElementById('arrow-' + id);
+        el.classList.toggle('hidden');
+        if (el.classList.contains('hidden')) {
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    }
+</script>
+{% endblock %}

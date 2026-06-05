@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen bg-gray-50 flex">
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-white border-r border-gray-200 min-h-screen">
+        <div class="p-6 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-indigo-600">Админ-панель</h2>
+        </div>
+        <nav class="flex-1 p-4 space-y-1">
+            <a href="/admin" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+                Дашборд
+            </a>
+            <a href="/admin/institutions" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-700">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Заведения
+            </a>
+            <a href="/admin/news" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                Новости
+            </a>
+            <a href="/admin/reviews" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                Отзывы
+            </a>
+            <a href="/admin/users" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                Пользователи
+            </a>
+            <div class="pt-4 mt-4 border-t border-gray-200">
+                <a href="/" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-500 hover:bg-gray-100 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    На сайт
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1">
+        <div class="lg:hidden flex items-center justify-between p-4 bg-white border-b border-gray-200">
+            <h2 class="text-lg font-bold text-indigo-600">Админ-панель</h2>
+            <button onclick="toggleAdminSidebar()" class="p-2 rounded-md text-gray-500 hover:bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="p-6 lg:p-8 max-w-4xl">
+            <div class="mb-8">
+                <a href="/admin/institutions" class="inline-flex items-center text-sm text-gray-500 hover:text-indigo-600 transition mb-4">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Назад к списку
+                </a>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    {% if institution %}
+                        Редактировать: {{ institution.name }}
+                    {% else %}
+                        Добавить заведение
+                    {% endif %}
+                </h1>
+            </div>
+
+            <form action="{% if institution %}/admin/institutions/edit/{{ institution.id }}{% else %}/admin/institutions/add{% endif %}" method="POST" class="space-y-8">
+                <!-- Basic Info -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-6">Основная информация</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Название <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" name="name" required
+                                   value="{{ institution.name if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="Например: Казахский национальный университет">
+                        </div>
+
+                        <div>
+                            <label for="type" class="block text-sm font-medium text-gray-700 mb-2">Тип заведения</label>
+                            <select id="type" name="type" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition bg-white">
+                                <option value="university" {% if institution and institution.type == 'university' %}selected{% endif %}>Университет</option>
+                                <option value="college" {% if institution and institution.type == 'college' %}selected{% endif %}>Колледж</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-gray-700 mb-2">Город</label>
+                            <input type="text" id="city" name="city"
+                                   value="{{ institution.city if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="Например: Алматы">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Адрес</label>
+                            <input type="text" id="address" name="address"
+                                   value="{{ institution.address if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="Улица, дом">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Описание</label>
+                            <textarea id="description" name="description" rows="6"
+                                      class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                      placeholder="Подробное описание заведения...">{{ institution.description if institution else '' }}</textarea>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="photo_url" class="block text-sm font-medium text-gray-700 mb-2">Ссылка на фото</label>
+                            <input type="text" id="photo_url" name="photo_url"
+                                   value="{{ institution.photo_url if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="https://example.com/photo.jpg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tuition & ENT -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-6">Обучение</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="tuition_cost" class="block text-sm font-medium text-gray-700 mb-2">Стоимость обучения (тг/год)</label>
+                            <input type="number" id="tuition_cost" name="tuition_cost"
+                                   value="{{ institution.tuition_cost if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="800000">
+                        </div>
+
+                        <div>
+                            <label for="min_ent_score" class="block text-sm font-medium text-gray-700 mb-2">Минимальный балл ЕНТ</label>
+                            <input type="number" id="min_ent_score" name="min_ent_score"
+                                   value="{{ institution.min_ent_score if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="65">
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="has_grant" name="has_grant" value="1"
+                                   {% if institution and institution.has_grant %}checked{% endif %}
+                                   class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                            <label for="has_grant" class="ml-3 text-sm font-medium text-gray-700">Есть грантовые места</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-6">Контакты</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Телефон</label>
+                            <input type="text" id="phone" name="phone"
+                                   value="{{ institution.phone if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="+7 (777) 123-45-67">
+                        </div>
+
+                        <div>
+                            <label for="instagram" class="block text-sm font-medium text-gray-700 mb-2">Instagram</label>
+                            <input type="text" id="instagram" name="instagram"
+                                   value="{{ institution.instagram if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="@university_kz">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-6">Местоположение</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="latitude" class="block text-sm font-medium text-gray-700 mb-2">Широта</label>
+                            <input type="number" id="latitude" name="latitude" step="0.0001"
+                                   value="{{ institution.latitude if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="43.2380">
+                        </div>
+
+                        <div>
+                            <label for="longitude" class="block text-sm font-medium text-gray-700 mb-2">Долгота</label>
+                            <input type="number" id="longitude" name="longitude" step="0.0001"
+                                   value="{{ institution.longitude if institution else '' }}"
+                                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                   placeholder="76.9450">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dormitory -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-6">Общежитие</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="has_dormitory" name="has_dormitory" value="1"
+                                   {% if institution and institution.has_dormitory %}checked{% endif %}
+                                   onchange="toggleDormitoryFields()"
+                                   class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                            <label for="has_dormitory" class="ml-3 text-sm font-medium text-gray-700">Есть общежитие</label>
+                        </div>
+
+                        <div id="dormitory-fields" class="grid grid-cols-1 md:grid-cols-2 gap-6 {% if not institution or not institution.has_dormitory %}hidden{% endif %}">
+                            <div>
+                                <label for="dormitory_cost" class="block text-sm font-medium text-gray-700 mb-2">Стоимость общежития (тг/мес)</label>
+                                <input type="number" id="dormitory_cost" name="dormitory_cost"
+                                       value="{{ institution.dormitory_cost if institution else '' }}"
+                                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                       placeholder="15000">
+                            </div>
+
+                            <div>
+                                <label for="dormitory_distance" class="block text-sm font-medium text-gray-700 mb-2">Расстояние до общежития</label>
+                                <input type="text" id="dormitory_distance" name="dormitory_distance"
+                                       value="{{ institution.dormitory_distance if institution else '' }}"
+                                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                       placeholder="500 м от главного корпуса">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-6">Специальности</h2>
+                    <p class="text-sm text-gray-500 mb-4">Выберите специальности, доступные в данном заведении</p>
+
+                    {% set categories = {} %}
+                    {% for prof in professions %}
+                        {% if prof.category not in categories %}
+                            {% if categories.update({prof.category: []}) %}{% endif %}
+                        {% endif %}
+                        {% if categories[prof.category].append(prof) %}{% endif %}
+                    {% endfor %}
+
+                    <div class="space-y-6">
+                        {% for category, profs in categories.items() %}
+                        <div class="border border-gray-200 rounded-lg">
+                            <button type="button" onclick="toggleProfessionCategory(this)"
+                                    class="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-gray-700 bg-gray-50 rounded-t-lg hover:bg-gray-100 transition">
+                                <span>{{ category }}</span>
+                                <svg class="w-5 h-5 transform transition-transform profession-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <div class="profession-list hidden px-4 py-3 space-y-2">
+                                {% for prof in profs %}
+                                <label class="flex items-center p-2 rounded-lg hover:bg-gray-50 transition cursor-pointer">
+                                    <input type="checkbox" name="profession_ids" value="{{ prof.id }}"
+                                           {% if selected_professions and prof.id in selected_professions %}checked{% endif %}
+                                           class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                                    <span class="ml-3 text-sm text-gray-700">{{ prof.name }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                        {% if not professions %}
+                        <p class="text-sm text-gray-400 text-center py-4">Специальности пока не добавлены в систему</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center justify-end space-x-4">
+                    <a href="/admin/institutions" class="px-6 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                        Отмена
+                    </a>
+                    <button type="submit" class="px-6 py-2.5 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition shadow-sm">
+                        Сохранить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAdminSidebar() {
+    const sidebar = document.getElementById('admin-sidebar');
+    sidebar.classList.toggle('hidden');
+    sidebar.classList.toggle('fixed');
+    sidebar.classList.toggle('inset-0');
+    sidebar.classList.toggle('z-50');
+}
+
+function toggleDormitoryFields() {
+    const checkbox = document.getElementById('has_dormitory');
+    const fields = document.getElementById('dormitory-fields');
+    if (checkbox.checked) {
+        fields.classList.remove('hidden');
+    } else {
+        fields.classList.add('hidden');
+    }
+}
+
+function toggleProfessionCategory(button) {
+    const list = button.nextElementSibling;
+    const chevron = button.querySelector('.profession-chevron');
+    list.classList.toggle('hidden');
+    chevron.classList.toggle('rotate-180');
+}
+</script>
+{% endblock %}

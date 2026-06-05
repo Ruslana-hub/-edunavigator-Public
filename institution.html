@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+{% block title %}{{ institution.name }} — BilimAdRus{% endblock %}
+
+{% block content %}
+
+<!-- Hero Header -->
+<section class="relative h-72 sm:h-80 overflow-hidden">
+    {% if institution.photo_url %}
+        <img src="{{ institution.photo_url }}" alt="{{ institution.name }}" class="w-full h-full object-cover">
+    {% else %}
+        <div class="w-full h-full bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600"></div>
+    {% endif %}
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold
+                    {% if institution.type == 'university' %}bg-indigo-500 text-white{% else %}bg-emerald-500 text-white{% endif %}">
+                    {% if institution.type == 'university' %}Университет{% else %}Колледж{% endif %}
+                </span>
+                <span class="text-white/80 text-sm flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    {{ institution.city }}
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">{{ institution.name }}</h1>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+        <!-- Main Content -->
+        <div class="flex-1 space-y-8">
+
+            <!-- Quick Info Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 -mt-14 relative z-10">
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 text-center">
+                    <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Стоимость</div>
+                    <div class="text-lg font-bold text-gray-900">{{ "{:,}".format(institution.tuition_cost)|replace(",", " ") }} &#8376;</div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 text-center">
+                    <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Мин. балл ЕНТ</div>
+                    <div class="text-lg font-bold text-gray-900">{{ institution.min_ent_score }}</div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 text-center">
+                    <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Грант</div>
+                    <div class="text-lg font-bold {% if institution.has_grant %}text-emerald-600{% else %}text-gray-400{% endif %}">
+                        {% if institution.has_grant %}Да{% else %}Нет{% endif %}
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-gray-100 text-center">
+                    <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Рейтинг</div>
+                    <div class="flex items-center justify-center gap-1">
+                        <span class="text-lg font-bold text-gray-900">{{ "%.1f"|format(avg_rating) }}</span>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    О заведении
+                </h2>
+                <div class="text-gray-600 leading-relaxed whitespace-pre-line">{{ institution.description }}</div>
+
+                <!-- Contact Info -->
+                <div class="mt-6 pt-6 border-t border-gray-100 space-y-3">
+                    {% if institution.phone %}
+                    <div class="flex items-center gap-3 text-sm">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span class="text-gray-700">{{ institution.phone }}</span>
+                    </div>
+                    {% endif %}
+                    {% if institution.instagram %}
+                    <div class="flex items-center gap-3 text-sm">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                        <a href="{{ institution.instagram }}" target="_blank" class="text-indigo-600 hover:text-indigo-700 transition-colors">Instagram</a>
+                    </div>
+                    {% endif %}
+                    {% if institution.address %}
+                    <div class="flex items-center gap-3 text-sm">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="text-gray-700">{{ institution.address }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- Specialties Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Специальности
+                </h2>
+                {% if professions %}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {% for prof in professions %}
+                        <a href="/professions?q={{ prof.name }}" class="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-indigo-200 hover:bg-indigo-50/50 transition-all duration-200 group">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                {% if prof.category == 'IT' %}bg-blue-100 text-blue-700
+                                {% elif prof.category == 'Медицина' %}bg-red-100 text-red-700
+                                {% elif prof.category == 'Дизайн' %}bg-pink-100 text-pink-700
+                                {% elif prof.category == 'Маркетинг' %}bg-orange-100 text-orange-700
+                                {% elif prof.category == 'Педагогика' %}bg-green-100 text-green-700
+                                {% elif prof.category == 'Инженерия' %}bg-yellow-100 text-yellow-700
+                                {% elif prof.category == 'Экономика' %}bg-purple-100 text-purple-700
+                                {% else %}bg-gray-100 text-gray-700{% endif %}">
+                                {{ prof.category }}
+                            </span>
+                            <span class="text-sm font-medium text-gray-700 group-hover:text-indigo-600 transition-colors">{{ prof.name }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-gray-500 text-sm">Информация о специальностях пока не добавлена.</p>
+                {% endif %}
+            </section>
+
+            <!-- Dormitory Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Общежитие
+                </h2>
+                {% if institution.has_dormitory %}
+                    <div class="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                        <svg class="w-5 h-5 text-emerald-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div>
+                            <p class="text-sm font-medium text-emerald-800">Общежитие предоставляется</p>
+                            {% if institution.dormitory_cost %}
+                                <p class="text-sm text-emerald-700 mt-1">Стоимость: {{ "{:,}".format(institution.dormitory_cost)|replace(",", " ") }} &#8376; / год</p>
+                            {% endif %}
+                            {% if institution.dormitory_distance %}
+                                <p class="text-sm text-emerald-700 mt-1">Расстояние до учебного корпуса: {{ institution.dormitory_distance }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                        <svg class="w-5 h-5 text-gray-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                        <p class="text-sm text-gray-500">Общежитие не предоставляется</p>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- Map Section -->
+            {% if institution.latitude and institution.longitude %}
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                    Расположение
+                </h2>
+                <div class="rounded-xl overflow-hidden border border-gray-200">
+                    <iframe
+                        width="100%"
+                        height="350"
+                        frameborder="0"
+                        scrolling="no"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox={{ institution.longitude - 0.01 }},{{ institution.latitude - 0.01 }},{{ institution.longitude + 0.01 }},{{ institution.latitude + 0.01 }}&layer=mapnik&marker={{ institution.latitude }},{{ institution.longitude }}"
+                        class="w-full">
+                    </iframe>
+                </div>
+                <div class="mt-2 text-xs text-gray-400">{{ institution.latitude }}, {{ institution.longitude }}</div>
+            </section>
+            {% endif %}
+
+            <!-- Reviews Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    Отзывы
+                </h2>
+
+                <!-- Average Rating -->
+                <div class="flex items-center gap-4 mb-8 p-5 bg-gray-50 rounded-xl">
+                    <div class="text-4xl font-bold text-gray-900">{{ "%.1f"|format(avg_rating) }}</div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            {% for i in range(5) %}
+                                {% if i < avg_rating|int %}
+                                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                {% else %}
+                                    <svg class="w-5 h-5 text-gray-200" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">{{ review_count }} {{ 'отзыв' if review_count == 1 else 'отзывов' if review_count >= 5 else 'отзыва' }}</p>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                {% if reviews %}
+                    <div class="space-y-5">
+                        {% for review in reviews %}
+                        <div class="border-b border-gray-100 pb-5 last:border-0 last:pb-0">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                                        <span class="text-sm font-semibold text-indigo-600">{{ review.username[0]|upper }}</span>
+                                    </div>
+                                    <span class="text-sm font-semibold text-gray-900">{{ review.username }}</span>
+                                </div>
+                                <span class="text-xs text-gray-400">{{ review.created_at|format_date }}</span>
+                            </div>
+                            <div class="flex items-center gap-0.5 mb-2 ml-11">
+                                {% for i in range(5) %}
+                                    {% if i < review.rating %}
+                                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    {% else %}
+                                        <svg class="w-4 h-4 text-gray-200" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed ml-11">{{ review.text }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-gray-500 text-sm text-center py-6">Пока нет отзывов. Будьте первым!</p>
+                {% endif %}
+
+                <!-- Review Form -->
+                {% if current_user %}
+                    <div class="mt-8 pt-6 border-t border-gray-100">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Оставить отзыв</h3>
+                        <form action="/institution/{{ institution.id }}/review" method="POST" class="space-y-4">
+                            <!-- Star Rating -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ваша оценка</label>
+                                <div class="flex items-center gap-1" id="star-rating">
+                                    {% for i in range(1, 6) %}
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="rating" value="{{ i }}" class="sr-only" required>
+                                        <svg class="w-8 h-8 text-gray-200 hover:text-amber-400 transition-colors star-icon" data-value="{{ i }}" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Ваш отзыв</label>
+                                <textarea name="text" rows="4" required placeholder="Поделитесь своим опытом..."
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="bg-indigo-600 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm">
+                                Отправить отзыв
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                        <p class="text-gray-500 text-sm">
+                            <a href="/login" class="text-indigo-600 font-medium hover:text-indigo-700 transition-colors">Войдите</a>, чтобы оставить отзыв
+                        </p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-80 flex-shrink-0 space-y-6">
+
+            <!-- Favorite Button -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <button onclick="toggleFavorite({{ institution.id }})" id="favorite-btn"
+                        class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 transition-all duration-200
+                        {% if is_favorite %}border-red-200 bg-red-50 text-red-600{% else %}border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-red-500{% endif %}">
+                    <svg id="heart-icon" class="w-5 h-5" fill="{% if is_favorite %}currentColor{% else %}none{% endif %}" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span id="favorite-text">{% if is_favorite %}В избранном{% else %}В избранное{% endif %}</span>
+                </button>
+            </div>
+
+            <!-- Compare -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-sm font-semibold text-gray-900 mb-3">Сравнить с другим</h3>
+                <form id="compare-form" class="space-y-3">
+                    <select id="compare-select" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
+                        <option value="">Выберите заведение</option>
+                        {% for inst in all_institutions %}
+                            {% if inst.id != institution.id %}
+                                <option value="{{ inst.id }}">{{ inst.name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                    <button type="button" onclick="goCompare()" class="w-full flex items-center justify-center gap-2 bg-violet-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-violet-700 transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Сравнить
+                    </button>
+                </form>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-sm font-semibold text-gray-900 mb-3">Полезные ссылки</h3>
+                <div class="space-y-2">
+                    <a href="/catalog" class="flex items-center gap-2 text-sm text-gray-600 hover:text-indigo-600 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        Каталог ВУЗов
+                    </a>
+                    <a href="/professions" class="flex items-center gap-2 text-sm text-gray-600 hover:text-indigo-600 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        Все профессии
+                    </a>
+                    <a href="/quiz" class="flex items-center gap-2 text-sm text-gray-600 hover:text-indigo-600 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        Тест на профессию
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Star rating interaction
+    const starIcons = document.querySelectorAll('.star-icon');
+    starIcons.forEach(star => {
+        star.addEventListener('click', function() {
+            const value = parseInt(this.dataset.value);
+            starIcons.forEach(s => {
+                const v = parseInt(s.dataset.value);
+                if (v <= value) {
+                    s.classList.remove('text-gray-200');
+                    s.classList.add('text-amber-400');
+                    s.setAttribute('fill', 'currentColor');
+                } else {
+                    s.classList.remove('text-amber-400');
+                    s.classList.add('text-gray-200');
+                    s.setAttribute('fill', 'currentColor');
+                }
+            });
+        });
+
+        star.addEventListener('mouseenter', function() {
+            const value = parseInt(this.dataset.value);
+            starIcons.forEach(s => {
+                const v = parseInt(s.dataset.value);
+                if (v <= value) {
+                    s.classList.add('text-amber-400');
+                    s.classList.remove('text-gray-200');
+                }
+            });
+        });
+    });
+
+    document.getElementById('star-rating')?.addEventListener('mouseleave', function() {
+        const checked = this.querySelector('input:checked');
+        const checkedValue = checked ? parseInt(checked.value) : 0;
+        starIcons.forEach(s => {
+            const v = parseInt(s.dataset.value);
+            if (v <= checkedValue) {
+                s.classList.add('text-amber-400');
+                s.classList.remove('text-gray-200');
+            } else {
+                s.classList.remove('text-amber-400');
+                s.classList.add('text-gray-200');
+            }
+        });
+    });
+
+    // Favorite toggle
+    function toggleFavorite(institutionId) {
+        fetch('/api/favorites/toggle', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ institution_id: institutionId })
+        })
+        .then(res => res.json())
+        .then(data => {
+            const btn = document.getElementById('favorite-btn');
+            const icon = document.getElementById('heart-icon');
+            const text = document.getElementById('favorite-text');
+            if (data.is_favorite) {
+                btn.className = btn.className.replace('border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-red-500', 'border-red-200 bg-red-50 text-red-600');
+                icon.setAttribute('fill', 'currentColor');
+                text.textContent = 'В избранном';
+            } else {
+                btn.className = btn.className.replace('border-red-200 bg-red-50 text-red-600', 'border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-red-500');
+                icon.setAttribute('fill', 'none');
+                text.textContent = 'В избранное';
+            }
+        })
+        .catch(() => {
+            window.location.href = '/login';
+        });
+    }
+
+    // Compare
+    function goCompare() {
+        const select = document.getElementById('compare-select');
+        if (select.value) {
+            window.location.href = '/compare?id1={{ institution.id }}&id2=' + select.value;
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% block title %}BilimAdRus — Найди свою профессию и ВУЗ{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950">
+    <!-- Mesh gradient blobs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-indigo-500 opacity-30 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-violet-500 opacity-25 blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/3 w-[420px] h-[420px] rounded-full bg-fuchsia-500 opacity-20 blur-3xl"></div>
+    </div>
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.07]"
+         style="background-image:linear-gradient(to right, #ffffff 1px, transparent 1px),linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+        <div class="text-center max-w-3xl mx-auto">
+            <!-- Eyebrow badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-7 animate-fade-up">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
+                <span class="text-xs sm:text-sm text-white/90 font-medium tracking-wide">Приём 2026 уже открыт — найди своё место</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] animate-fade-up" style="animation-delay:.08s">
+                <span class="text-white">Найди свою</span><br>
+                <span class="bg-clip-text text-transparent" style="background-image:linear-gradient(135deg,#a5b4fc 0%, #c4b5fd 35%, #f0abfc 70%, #fde68a 100%);">профессию</span>
+                <span class="text-white">и идеальный</span>
+                <span class="bg-clip-text text-transparent" style="background-image:linear-gradient(135deg,#fde68a 0%, #f0abfc 50%, #a5b4fc 100%);">ВУЗ</span>
+            </h1>
+            <p class="mt-7 text-lg sm:text-xl text-indigo-100/80 leading-relaxed max-w-2xl mx-auto animate-fade-up" style="animation-delay:.16s">
+                Платформа для абитуриентов Казахстана — подбор профессии, сравнение университетов и колледжей за пару кликов.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style="animation-delay:.24s">
+                <a href="/quiz" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-indigo-700 px-8 py-3.5 rounded-xl font-semibold text-base hover:bg-indigo-50 transition-all duration-200 shadow-2xl shadow-indigo-900/40 hover:-translate-y-0.5 hover:shadow-violet-500/30">
+                    <svg class="w-5 h-5 transition-transform group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    Пройти тест
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+                <a href="/catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/30 bg-white/5 backdrop-blur-md text-white px-8 py-3.5 rounded-xl font-semibold text-base hover:bg-white/10 hover:border-white/50 transition-all duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    Каталог ВУЗов
+                </a>
+            </div>
+
+            <!-- Trust strip -->
+            <div class="mt-12 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-indigo-200/70 text-xs sm:text-sm animate-fade-up" style="animation-delay:.32s">
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
+                    Бесплатно для всех
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
+                    Актуальная база ВУЗов
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"/></svg>
+                    Без регистрации
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom wave -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 80" fill="none" class="w-full" preserveAspectRatio="none">
+            <path d="M0 80V40C240 0 480 0 720 30C960 60 1200 80 1440 40V80H0Z" fill="#f9fafb"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="py-14 -mt-1 bg-gray-50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
+            <!-- Universities -->
+            <div class="group relative bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-28 h-28 bg-indigo-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl mb-3 shadow-lg shadow-indigo-200">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <div class="text-3xl font-extrabold text-gray-900 tracking-tight">{{ stats.university_count }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Университетов</div>
+                </div>
+            </div>
+            <!-- Colleges -->
+            <div class="group relative bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-28 h-28 bg-emerald-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl mb-3 shadow-lg shadow-emerald-200">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+                    </div>
+                    <div class="text-3xl font-extrabold text-gray-900 tracking-tight">{{ stats.college_count }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Колледжей</div>
+                </div>
+            </div>
+            <!-- Professions -->
+            <div class="group relative bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-28 h-28 bg-violet-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-xl mb-3 shadow-lg shadow-violet-200">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="text-3xl font-extrabold text-gray-900 tracking-tight">{{ stats.profession_count }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Профессий</div>
+                </div>
+            </div>
+            <!-- Students -->
+            <div class="group relative bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-28 h-28 bg-amber-100 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl mb-3 shadow-lg shadow-amber-200">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <div class="text-3xl font-extrabold text-gray-900 tracking-tight">{{ stats.student_count }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Студентов</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Top Rated Institutions -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900">Лучшие учебные заведения</h2>
+            <p class="mt-3 text-gray-500 text-lg">Топ рейтинг по оценкам студентов</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for inst in top_institutions %}
+            <a href="/institution/{{ inst.id }}" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <!-- Image -->
+                <div class="relative h-48 overflow-hidden">
+                    {% if inst.photo_url %}
+                        <img src="{{ inst.photo_url }}" alt="{{ inst.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    {% else %}
+                        <div class="w-full h-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center">
+                            <svg class="w-16 h-16 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                    {% endif %}
+                    <!-- Type badge -->
+                    <div class="absolute top-3 left-3">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold
+                            {% if inst.type == 'university' %}bg-indigo-500 text-white{% else %}bg-emerald-500 text-white{% endif %}">
+                            {% if inst.type == 'university' %}Университет{% else %}Колледж{% endif %}
+                        </span>
+                    </div>
+                    {% if inst.has_grant %}
+                    <div class="absolute top-3 right-3">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-400 text-amber-900">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            Грант
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+                <!-- Content -->
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors line-clamp-2">{{ inst.name }}</h3>
+                    <div class="flex items-center gap-1.5 mt-2 text-sm text-gray-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        {{ inst.city }}
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                        <div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wide">Стоимость</div>
+                            <div class="text-sm font-semibold text-gray-900">{{ "{:,}".format(inst.tuition_cost)|replace(",", " ") }} &#8376;</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-gray-400 uppercase tracking-wide">Мин. ЕНТ</div>
+                            <div class="text-sm font-semibold text-gray-900">{{ inst.min_ent_score }} баллов</div>
+                        </div>
+                    </div>
+                    <!-- Rating -->
+                    <div class="flex items-center gap-1 mt-3">
+                        {% for i in range(5) %}
+                            {% if i < inst.avg_rating|int %}
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            {% else %}
+                                <svg class="w-4 h-4 text-gray-200" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            {% endif %}
+                        {% endfor %}
+                        <span class="text-sm text-gray-500 ml-1">{{ "%.1f"|format(inst.avg_rating) }}</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-10">
+            <a href="/catalog" class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
+                Смотреть все учебные заведения
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl font-bold text-gray-900">Как это работает</h2>
+            <p class="mt-3 text-gray-500 text-lg">Три простых шага к вашему будущему</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="relative text-center p-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-2xl mb-6">
+                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <div class="absolute top-6 right-8 text-6xl font-extrabold text-indigo-50 select-none">1</div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Пройди тест</h3>
+                <p class="text-gray-500 leading-relaxed">Ответь на вопросы и узнай подходящую профессию на основе твоих интересов и навыков</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="relative text-center p-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-violet-100 rounded-2xl mb-6">
+                    <svg class="w-8 h-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div class="absolute top-6 right-8 text-6xl font-extrabold text-violet-50 select-none">2</div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Сравни ВУЗы</h3>
+                <p class="text-gray-500 leading-relaxed">Сравнивай университеты по стоимости, рейтингу и грантам для лучшего выбора</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="relative text-center p-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 rounded-2xl mb-6">
+                    <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                </div>
+                <div class="absolute top-6 right-8 text-6xl font-extrabold text-emerald-50 select-none">3</div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Поступай</h3>
+                <p class="text-gray-500 leading-relaxed">Подавай документы в выбранное учебное заведение с уверенностью</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest News -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900">Последние новости</h2>
+                <p class="mt-2 text-gray-500">Актуальные новости из мира образования</p>
+            </div>
+            <a href="/news" class="hidden sm:inline-flex items-center gap-1 text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
+                Все новости
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for news in latest_news %}
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                {% if news.image_url %}
+                    <img src="{{ news.image_url }}" alt="{{ news.title }}" class="w-full h-48 object-cover">
+                {% else %}
+                    <div class="w-full h-48 bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                    </div>
+                {% endif %}
+                <div class="p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">
+                            {{ news.category }}
+                        </span>
+                        <span class="text-xs text-gray-400">{{ news.created_at|format_date }}</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">{{ news.title }}</h3>
+                    <p class="text-sm text-gray-500 line-clamp-3 leading-relaxed">{{ news.content[:150] }}{% if news.content|length > 150 %}...{% endif %}</p>
+                    <a href="/news/{{ news.id }}" class="inline-flex items-center gap-1 mt-4 text-sm text-indigo-600 font-medium hover:text-indigo-700 transition-colors">
+                        Читать
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Bottom -->
+<section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-indigo-400 via-violet-400 to-fuchsia-400 shadow-glow-lg">
+            <div class="relative rounded-3xl p-12 sm:p-16 overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-700 to-fuchsia-700 text-center">
+                <!-- Decorative blobs -->
+                <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-fuchsia-400 opacity-20 blur-3xl"></div>
+                <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-indigo-400 opacity-25 blur-3xl"></div>
+                <!-- Grid -->
+                <div class="absolute inset-0 opacity-[0.08]"
+                     style="background-image:linear-gradient(to right, #ffffff 1px, transparent 1px),linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 36px 36px;"></div>
+
+                <div class="relative">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">Готов начать?</h2>
+                    <p class="text-indigo-100/90 text-lg mb-9 max-w-xl mx-auto leading-relaxed">Пройди тест на профориентацию и узнай, какая профессия подходит именно тебе</p>
+                    <a href="/quiz" class="group inline-flex items-center gap-2 bg-white text-indigo-700 px-9 py-4 rounded-xl font-semibold text-lg hover:bg-amber-50 transition-all duration-200 shadow-2xl hover:-translate-y-0.5">
+                        Начать тест
+                        <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
